@@ -1,0 +1,58 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center mb-4">✨ Our Products ✨</h1>
+    
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card product-card h-100">
+                <!-- Emoji Images Only - No real images -->
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 180px;">
+                    <span style="font-size: 80px;">
+                        {% if "Laptop" in product.name or "Computer" in product.name %}💻
+                        {% elif "Smartphone" in product.name or "Phone" in product.name or "Mobile" in product.name or "Smartphone Pro" in product.name %}📱
+                        {% elif "Headphone" in product.name or "Earphone" in product.name %}🎧
+                        {% elif "Keyboard" in product.name or "Mechanical Keyboard" in product.name %}⌨️
+                        {% elif "Mouse" in product.name or "Gaming Mouse" in product.name %}🖱️
+                        {% elif "Tablet" in product.name %}📟
+                        {% elif "Shirt" in product.name or "T-Shirt" in product.name %}👕
+                        {% elif "Jeans" in product.name or "Pant" in product.name %}👖
+                        {% elif "Shoe" in product.name or "Sneaker" in product.name %}👟
+                        {% elif "Watch" in product.name %}⌚
+                        {% elif "Bag" in product.name %}👜
+                        {% elif "Book" in product.name %}📚
+                        {% elif "Camera" in product.name %}📷
+                        {% else %}🎁
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <!-- Fixed description height - always same line height -->
+                    <p class="card-text text-muted" style="min-height: 60px; line-height: 1.4;">{{ product.description|truncatewords:12 }}</p>
+                    <div class="mt-auto">
+                        <h6 class="text-primary">💰₹{{ product.price }}</h6>
+                        <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-dark w-100 mt-2">
+                                🛒 Add to Cart
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <span style="font-size: 50px;">📦</span>
+                <p>No products available. Please add some products from admin panel.</p>
+                <a href="/admin/" class="btn btn-primary">Go to Admin Panel</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

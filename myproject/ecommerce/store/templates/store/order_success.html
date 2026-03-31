@@ -1,0 +1,15 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="card">
+        <div class="card-body">
+            <h1 class="text-success">✓ Order Successful!</h1>
+            <p class="lead">Thank you for your purchase.</p>
+            <p>Your order has been placed successfully.</p>
+            <a href="{% url 'order_history' %}" class="btn btn-primary">View My Orders</a>
+            <a href="{% url 'home' %}" class="btn btn-secondary">Continue Shopping</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
